@@ -1,23 +1,33 @@
+"use client";
+
 import Image from "next/image";
 
 import { SHOW_PRICES } from "@/lib/config";
 import type { Product } from "@/lib/products";
+import { useInView } from "@/hooks/use-in-view";
 
 type ProductCardProps = {
   product: Product;
 };
 
 export function ProductCard({ product }: ProductCardProps) {
+  const { ref, isInView } = useInView<HTMLDivElement>();
+
   return (
     <div className="flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white transition-shadow hover:shadow-lg">
-      <div className="relative aspect-[4.25/3] w-full overflow-hidden from-zinc-100 to-zinc-200">
-        <Image
-          src={product.imgName}
-          alt={product.name}
-          fill
-          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-          className="object-contain"
-        />
+      <div
+        ref={ref}
+        className="relative aspect-[4.25/3] w-full overflow-hidden from-zinc-100 to-zinc-200"
+      >
+        {isInView && (
+          <Image
+            src={product.imgName}
+            alt={product.name}
+            fill
+            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+            className="object-contain"
+          />
+        )}
 
         {product.badgeText && (
           <div className="absolute top-2.5 left-2.5 rounded-full bg-amber-500 px-2.5 py-1 text-[10px] font-bold text-white">
